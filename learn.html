@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxDojo - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="matrix-bg"></canvas>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-terminal"></i>
+            </div>
+            <h1>LinuxDojo</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="labs.html"><i class="fas fa-code"></i> Labs</a></li>
+                <li><a href="challenges.html"><i class="fas fa-trophy"></i> Challenges</a></li>
+                <li><a href="community.html"><i class="fas fa-users"></i> Community</a></li>
+                <li><a href="learn.html"><i class="fas fa-graduation-cap"></i> Learn</a></li>
+            </ul>
+        </nav>
+        <div class="user-menu">
+            <div class="user-stats">
+                <div class="stat">
+                    <div class="stat-value" id="xp">450</div>
+                    <div class="stat-label">XP</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="streak">5</div>
+                    <div class="stat-label">Streak</div>
+                </div>
+            </div>
+            <div class="user-avatar" onclick="showProfile()">U</div>
+        </div>
+    </header>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Learning Tracks</h3>
+                <div class="track-item" data-track="fundamentals" onclick="updateTrack('fundamentals')">
+                    <div class="track-name">Linux Fundamentals</div>
+                    <div class="track-info">
+                        <span id="fundamentals-progress">65%</span>
+                        <span>4 Labs</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="fundamentals-fill" style="width: 65%;"></div></div>
+                </div>
+                <div class="track-item" data-track="administration" onclick="updateTrack('administration')">
+                    <div class="track-name">System Administration</div>
+                    <div class="track-info">
+                        <span id="administration-progress">30%</span>
+                        <span>3 Labs</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="administration-fill" style="width: 30%;"></div></div>
+                </div>
+                <div class="track-item" data-track="security" onclick="updateTrack('security')">
+                    <div class="track-name">Security</div>
+                    <div class="track-info">
+                        <span id="security-progress">0%</span>
+                        <span>2 Labs</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="security-fill" style="width: 0%;"></div></div>
+                </div>
+                <div class="track-item" data-track="networking" onclick="updateTrack('networking')">
+                    <div class="track-name">Networking</div>
+                    <div class="track-info">
+                        <span id="networking-progress">0%</span>
+                        <span>2 Labs</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="networking-fill" style="width: 0%;"></div></div>
+                </div>
+            </div>
+        </aside>
+        <main class="main-content">
+            <section class="welcome-banner">
+                <h2>Learn Linux Commands</h2>
+                <p>Explore essential Linux commands, their usage, and examples to master the command line. Use the accordion below to browse commands by category.</p>
+            </section>
+            <section>
+                <h2 class="section-title">Command Reference</h2>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">File Operations</div>
+                    <div class="accordion-content" style="display: none;">
+                        <ul>
+                            <li><strong>ls</strong>: Lists directory contents.<br>Example: <code>ls -l</code> - Shows detailed list of files and directories.<br>Use to view files in the current directory.</li>
+                            <li><strong>cd</strong>: Changes the current directory.<br>Example: <code>cd /home/user/documents</code> - Moves to the documents directory.<br>Use to navigate the file system.</li>
+                            <li><strong>pwd</strong>: Prints the current working directory.<br>Example: <code>pwd</code> - Outputs the full path of the current directory.<br>Use to confirm your location in the file system.</li>
+                            <li><strong>mkdir</strong>: Creates a new directory.<br>Example: <code>mkdir my_folder</code> - Creates a directory named "my_folder".<br>Use to organize files by creating new directories.</li>
+                            <li><strong>rm</strong>: Removes files or directories.<br>Example: <code>rm file.txt</code> - Deletes file.txt; <code>rm -r dir</code> - Deletes directory "dir" recursively.<br>Use to delete unwanted files or directories.</li>
+                            <li><strong>cp</strong>: Copies files or directories.<br>Example: <code>cp file.txt copy.txt</code> - Copies file.txt to copy.txt.<br>Use to duplicate files or directories.</li>
+                            <li><strong>mv</strong>: Moves or renames files or directories.<br>Example: <code>mv file.txt new_location/</code> - Moves file.txt to new_location; <code>mv file.txt new_name.txt</code> - Renames file.txt.<br>Use to relocate or rename files.</li>
+                            <li><strong>touch</strong>: Creates empty files or updates file timestamps.<br>Example: <code>touch newfile.txt</code> - Creates an empty file named newfile.txt.<br>Use to create new files or update timestamps.</li>
+                            <li><strong>cat</strong>: Displays file contents or concatenates files.<br>Example: <code>cat file.txt</code> - Shows contents of file.txt.<br>Use to view or combine text files.</li>
+                            <li><strong>less</strong>: Views file contents one page at a time.<br>Example: <code>less file.txt</code> - Opens file.txt for paginated viewing.<br>Use for reading large files.</li>
+                            <li><strong>more</strong>: Similar to less, displays file contents page by page.<br>Example: <code>more file.txt</code> - Views file.txt with pagination.<br>Use for reading files sequentially.</li>
+                            <li><strong>head</strong>: Shows the first few lines of a file.<br>Example: <code>head -n 5 file.txt</code> - Displays the first 5 lines of file.txt.<br>Use to preview file beginnings.</li>
+                            <li><strong>tail</strong>: Shows the last few lines of a file.<br>Example: <code>tail -n 5 file.txt</code> - Displays the last 5 lines of file.txt.<br>Use to view file endings or monitor logs.</li>
+                            <li><strong>find</strong>: Searches for files in a directory hierarchy.<br>Example: <code>find . -name "*.txt"</code> - Finds all .txt files in the current directory.<br>Use to locate files by name or type.</li>
+                            <li><strong>du</strong>: Estimates file and directory disk usage.<br>Example: <code>du -sh dir</code> - Shows the total size of directory "dir".<br>Use to check storage usage.</li>
+                            <li><strong>df</strong>: Displays disk space usage.<br>Example: <code>df -h</code> - Shows disk space in human-readable format.<br>Use to monitor free disk space.</li>
+                            <li><strong>tree</strong>: Displays directory structure as a tree.<br>Example: <code>tree</code> - Shows a tree of directories and files.<br>Use to visualize directory hierarchies.</li>
+                            <li><strong>ln</strong>: Creates links between files.<br>Example: <code>ln -s file.txt link.txt</code> - Creates a symbolic link to file.txt.<br>Use to create shortcuts or references to files.</li>
+                            <li><strong>file</strong>: Determines file type.<br>Example: <code>file document.txt</code> - Identifies the type of document.txt.<br>Use to check file formats.</li>
+                            <li><strong>stat</strong>: Displays detailed file or file system status.<br>Example: <code>stat file.txt</code> - Shows metadata like permissions and timestamps.<br>Use to inspect file details.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Permissions</div>
+                    <div class="accordion-content" style="display: none;">
+                        <ul>
+                            <li><strong>chmod</strong>: Changes file permissions.<br>Example: <code>chmod 755 script.sh</code> - Sets executable permissions for script.sh.<br>Use to control file access.</li>
+                            <li><strong>chown</strong>: Changes file ownership.<br>Example: <code>chown user file.txt</code> - Changes the owner of file.txt to "user".<br>Use to manage file ownership.</li>
+                            <li><strong>chgrp</strong>: Changes file group ownership.<br>Example: <code>chgrp group file.txt</code> - Changes the group of file.txt to "group".<br>Use to assign files to groups.</li>
+                            <li><strong>umask</strong>: Sets default permission mask for new files.<br>Example: <code>umask 022</code> - Sets default permissions to 644 for files.<br>Use to control default permissions.</li>
+                            <li><strong>getfacl</strong>: Displays file access control lists.<br>Example: <code>getfacl file.txt</code> - Shows ACLs for file.txt.<br>Use to view advanced permissions.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Process Management</div>
+                    <div class="accordion-content" style="display: none;">
+                        <ul>
+                            <li><strong>ps</strong>: Lists running processes.<br>Example: <code>ps aux</code> - Shows all running processes with details.<br>Use to monitor active processes.</li>
+                            <li><strong>top</strong>: Displays real-time system processes.<br>Example: <code>top</code> - Opens an interactive process viewer.<br>Use to monitor system performance.</li>
+                            <li><strong>kill</strong>: Terminates processes by PID.<br>Example: <code>kill 1234</code> - Stops the process with PID 1234.<br>Use to end processes.</li>
+                            <li><strong>jobs</strong>: Lists background jobs.<br>Example: <code>jobs</code> - Shows all background jobs.<br>Use to manage background tasks.</li>
+                            <li><strong>fg</strong>: Brings a background job to the foreground.<br>Example: <code>fg %1</code> - Brings job 1 to the foreground.<br>Use to resume background jobs.</li>
+                            <li><strong>bg</strong>: Runs a job in the background.<br>Example: <code>bg %1</code> - Resumes job 1 in the background.<br>Use to manage background tasks.</li>
+                            <li><strong>nice</strong>: Sets process priority.<br>Example: <code>nice -n 10 command</code> - Runs command with lower priority.<br>Use to control CPU usage.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Text Processing</div>
+                    <div class="accordion-content" style="display: none;">
+                        <ul>
+                            <li><strong>grep</strong>: Searches text using patterns.<br>Example: <code>grep "error" log.txt</code> - Finds lines containing "error" in log.txt.<br>Use to search within files.</li>
+                            <li><strong>sed</strong>: Stream editor for text manipulation.<br>Example: <code>sed 's/old/new/' file.txt</code> - Replaces "old" with "new" in file.txt.<br>Use for text transformations.</li>
+                            <li><strong>awk</strong>: Processes and analyzes text files.<br>Example: <code>awk '{print $1}' file.txt</code> - Prints the first column of file.txt.<br>Use for structured text processing.</li>
+                            <li><strong>cut</strong>: Extracts sections from lines of files.<br>Example: <code>cut -d',' -f1 data.csv</code> - Extracts the first field from a CSV file.<br>Use to extract specific columns.</li>
+                            <li><strong>sort</strong>: Sorts lines of text files.<br>Example: <code>sort file.txt</code> - Sorts lines in file.txt alphabetically.<br>Use to order file contents.</li>
+                            <li><strong>uniq</strong>: Removes duplicate lines from sorted files.<br>Example: <code>uniq file.txt</code> - Removes duplicates from sorted file.txt.<br>Use to clean up repeated lines.</li>
+                            <li><strong>tr</strong>: Translates or deletes characters.<br>Example: <code>echo "HELLO" | tr 'A-Z' 'a-z'</code> - Converts text to lowercase.<br>Use for character transformations.</li>
+                            <li><strong>diff</strong>: Compares files line by line.<br>Example: <code>diff file1.txt file2.txt</code> - Shows differences between two files.<br>Use to identify file changes.</li>
+                            <li><strong>paste</strong>: Merges lines of files.<br>Example: <code>paste file1.txt file2.txt</code> - Combines lines from two files side by side.<br>Use to merge file contents.</li>
+                            <li><strong>tee</strong>: Reads from standard input and writes to standard output and files.<br>Example: <code>echo "test" | tee file.txt</code> - Writes "test" to file.txt and terminal.<br>Use to save and display output.</li>
+                            <li><strong>wc</strong>: Counts words, lines, or characters in files.<br>Example: <code>wc -l file.txt</code> - Counts lines in file.txt.<br>Use to analyze file metrics.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">System Information</div>
+                    <div class="accordion-content" style="display: none;">
+                        <ul>
+                            <li><strong>whoami</strong>: Displays the current user’s username.<br>Example: <code>whoami</code> - Outputs the current username.<br>Use to check the logged-in user.</li>
+                            <li><strong>id</strong>: Shows user and group IDs.<br>Example: <code>id</code> - Displays user and group information.<br>Use to verify user identity.</li>
+                            <li><strong>uname</strong>: Prints system information.<br>Example: <code>uname -a</code> - Shows all system details.<br>Use to check system specs.</li>
+                            <li><strong>uptime</strong>: Shows system uptime and load.<br>Example: <code>uptime</code> - Displays how long the system has been running.<br>Use to monitor system activity.</li>
+                            <li><strong>free</strong>: Displays memory usage.<br>Example: <code>free -h</code> - Shows memory stats in human-readable format.<br>Use to check memory availability.</li>
+                            <li><strong>hostname</strong>: Shows or sets the system’s hostname.<br>Example: <code>hostname</code> - Displays the current hostname.<br>Use to identify the system.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">User Management</div>
+                    <div class="accordion-content" style="display: none;">
+                        <ul>
+                            <li><strong>who</strong>: Shows who is logged in.<br>Example: <code>who</code> - Lists active users.<br>Use to monitor logged-in users.</li>
+                            <li><strong>w</strong>: Displays who is logged in and their activity.<br>Example: <code>w</code> - Shows user activity details.<br>Use to check user sessions.</li>
+                            <li><strong>passwd</strong>: Changes user password.<br>Example: <code>passwd</code> - Prompts to change the current user’s password.<br>Use to update passwords.</li>
+                            <li><strong>su</strong>: Switches to another user.<br>Example: <code>su - user</code> - Switches to the "user" account.<br>Use to change user sessions.</li>
+                            <li><strong>sudo</strong>: Runs commands as another user (usually root).<br>Example: <code>sudo apt-get update</code> - Runs package update with superuser privileges.<br>Use for administrative tasks.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Networking</div>
+                    <div class="accordion-content" style="display: none;">
+                        <ul>
+                            <li><strong>ping</strong>: Tests network connectivity.<br>Example: <code>ping google.com</code> - Checks connectivity to google.com.<br>Use to verify network reachability.</li>
+                            <li><strong>netstat</strong>: Displays network connections and statistics.<br>Example: <code>netstat -tuln</code> - Lists listening ports.<br>Use to monitor network activity.</li>
+                            <li><strong>ifconfig</strong>: Configures or displays network interfaces.<br>Example: <code>ifconfig</code> - Shows network interface details.<br>Use to manage network settings.</li>
+                            <li><strong>ip</strong>: Manages network interfaces and routing.<br>Example: <code>ip addr</code> - Displays IP addresses.<br>Use for advanced network configuration.</li>
+                            <li><strong>curl</strong>: Transfers data from or to a server.<br>Example: <code>curl http://example.com</code> - Fetches content from a URL.<br>Use for HTTP requests.</li>
+                            <li><strong>wget</strong>: Downloads files from the web.<br>Example: <code>wget http://example.com/file.txt</code> - Downloads file.txt.<br>Use for file downloads.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Miscellaneous</div>
+                    <div class="accordion-content" style="display: none;">
+                        <ul>
+                            <li><strong>man</strong>: Displays the manual for a command.<br>Example: <code>man ls</code> - Shows the manual for the ls command.<br>Use to learn about commands.</li>
+                            <li><strong>history</strong>: Shows the command history.<br>Example: <code>history</code> - Lists previously executed commands.<br>Use to review past commands.</li>
+                            <li><strong>clear</strong>: Clears the terminal screen.<br>Example: <code>clear</code> - Removes all text from the terminal.<br>Use to clean up the terminal display.</li>
+                            <li><strong>echo</strong>: Displays text or variables.<br>Example: <code>echo $PATH</code> - Shows the PATH environment variable.<br>Use to print text or variables.</li>
+                            <li><strong>date</strong>: Displays or sets the system date and time.<br>Example: <code>date</code> - Shows the current date and time.<br>Use to check or set time.</li>
+                            <li><strong>env</strong>: Displays or modifies environment variables.<br>Example: <code>env</code> - Lists all environment variables.<br>Use to manage environment settings.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <aside class="right-sidebar">
+            <div class="progress-card">
+                <h3 class="section-title">Your Progress</h3>
+                <div class="progress-stats">
+                    <div class="progress-stat">
+                        <div class="progress-value" id="labs-completed">8</div>
+                        <div class="progress-label">Labs Completed</div>
+                    </div>
+                    <div class="progress-stat">
+                        <div class="progress-value" id="commands-mastered">3</div>
+                        <div class="progress-label">Commands Mastered</div>
+                    </div>
+                    <div class="progress-stat">
+                        <div class="progress-value" id="time-learning">12h</div>
+                        <div class="progress-label">Time Learning</div>
+                    </div>
+                    <div class="progress-stat">
+                        <div class="progress-value" id="rank">Novice</div>
+                        <div class="progress-label">Rank</div>
+                    </div>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="rank-progress-fill" style="width: 75%;"></div></div>
+                <div class="progress-label" id="xp-to-next">450/600 XP to next rank</div>
+            </div>
+            <div class="leaderboard-card">
+                <h3 class="section-title">Leaderboard</h3>
+                <div class="leaderboard-item">
+                    <span class="rank rank-1">1</span>
+                    <div class="player-info">
+                        <div class="player-name">Neo</div>
+                        <div class="player-xp">1200 XP</div>
+                    </div>
+                </div>
+                <div class="leaderboard-item">
+                    <span class="rank rank-2">2</span>
+                    <div class="player-info">
+                        <div class="player-name">Trinity</div>
+                        <div class="player-xp">900 XP</div>
+                    </div>
+                </div>
+                <div class="leaderboard-item">
+                    <span class="rank rank-3">3</span>
+                    <div class="player-info">
+                        <div class="player-name">Morpheus</div>
+                        <div class="player-xp">750 XP</div>
+                    </div>
+                </div>
+                <div class="leaderboard-item">
+                    <span class="rank rank-other">4</span>
+                    <div class="player-info">
+                        <div class="player-name">You</div>
+                        <div class="player-xp" id="profile-xp">450 XP</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+    <div id="terminalModal" class="terminal-modal">
+        <div class="terminal-container">
+            <div class="terminal-content" id="terminalOutput"></div>
+        </div>
+    </div>
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('profileModal')">&times;</span>
+            <h2>User Profile</h2>
+            <p>XP: <span id="profile-xp">450</span></p>
+            <p>Streak: <span id="profile-streak">5</span> days</p>
+            <p>Labs Completed: <span id="profile-labs">8</span></p>
+            <p>Commands Mastered: <span id="profile-commands">3</span></p>
+            <p>Time Learning: <span id="profile-time">12h</span></p>
+            <p>Rank: <span id="profile-rank">Novice</span></p>
+        </div>
+    </div>
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('infoModal')">&times;</span>
+            <h2 id="info-title"></h2>
+            <p id="info-description"></p>
+        </div>
+    </div>
+    <script src="script.js"></script>

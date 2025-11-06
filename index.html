@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxDojo - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="matrix-bg"></canvas>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-terminal"></i>
+            </div>
+            <h1>LinuxDojo</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="labs.html"><i class="fas fa-code"></i> Labs</a></li>
+                <li><a href="challenges.html"><i class="fas fa-trophy"></i> Challenges</a></li>
+                <li><a href="community.html"><i class="fas fa-users"></i> Community</a></li>
+                <li><a href="learn.html"><i class="fas fa-graduation-cap"></i> Learn</a></li>
+            </ul>
+        </nav>
+        <div class="user-menu">
+            <div class="user-stats">
+                <div class="stat">
+                    <div class="stat-value" id="global-rank">1,245</div>
+                    <div class="stat-label">Global Rank</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="xp">450</div>
+                    <div class="stat-label">XP</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="streak">5</div>
+                    <div class="stat-label">Streak</div>
+                </div>
+            </div>
+            <div class="user-avatar" onclick="showProfile()">
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title"><i class="fas fa-mountain"></i> Learning Tracks</h3>
+                <div class="track-item" data-track="fundamentals" onclick="updateTrack('fundamentals')">
+                    <div class="track-name">Linux Fundamentals</div>
+                    <div class="track-info">
+                        <span>15 labs</span>
+                        <span id="fundamentals-progress">65%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="fundamentals-fill" style="width: 65%"></div>
+                    </div>
+                </div>
+                <div class="track-item" data-track="administration" onclick="updateTrack('administration')">
+                    <div class="track-name">System Administration</div>
+                    <div class="track-info">
+                        <span>25 labs</span>
+                        <span id="administration-progress">30%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="administration-fill" style="width: 30%"></div>
+                    </div>
+                </div>
+                <div class="track-item" data-track="security" onclick="updateTrack('security')">
+                    <div class="track-name">Security & Hardening</div>
+                    <div class="track-info">
+                        <span>20 labs</span>
+                        <span id="security-progress">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="security-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="track-item" data-track="networking" onclick="updateTrack('networking')">
+                    <div class="track-name">Networking</div>
+                    <div class="track-info">
+                        <span>18 labs</span>
+                        <span id="networking-progress">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="networking-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <h3 class="sidebar-title"><i class="fas fa-flag"></i> Current Challenges</h3>
+                <div class="track-item" onclick="location.href='challenges.html#daily'">
+                    <div class="track-name">Daily Command Challenge</div>
+                    <div class="track-info">
+                        <span>Today</span>
+                        <span>+50 XP</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="daily-challenge-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="track-item" onclick="location.href='challenges.html#filesystem'">
+                    <div class="track-name">File System Master</div>
+                    <div class="track-info">
+                        <span>3 days left</span>
+                        <span>+200 XP</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="filesystem-challenge-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="track-item" onclick="location.href='challenges.html#process'">
+                    <div class="track-name">Process Management Pro</div>
+                    <div class="track-info">
+                        <span>1 week left</span>
+                        <span>+150 XP</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="process-challenge-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <h3 class="sidebar-title"><i class="fas fa-shield-alt"></i> Your Rank</h3>
+                <div class="progress-stat" style="text-align: center; padding: 1rem; background: var(--medium-gray); border-radius: 10px;">
+                    <div class="progress-value" id="rank">Novice</div>
+                    <div class="progress-label">White Belt</div>
+                    <div class="progress-bar" style="margin-top: 0.5rem;">
+                        <div class="progress-fill" id="rank-progress-fill" style="width: 25%"></div>
+                    </div>
+                    <div style="font-size: 0.8rem; margin-top: 0.5rem; color: var(--text-secondary)" id="xp-to-next">150/600 XP to next rank</div>
+                </div>
+            </div>
+        </aside>
+        <main class="main-content">
+            <section class="welcome-banner fade-in">
+                <h2>Welcome to Your Linux Journey</h2>
+                <p>Master the command line through interactive labs, real-world challenges, and community resources. Start your path to becoming a Linux expert today.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="startLab('linux-fundamentals-1')">
+                        <i class="fas fa-play"></i> Continue Learning
+                    </button>
+                    <button class="btn btn-secondary" onclick="location.href='challenges.html'">
+                        <i class="fas fa-trophy"></i> View Challenges
+                    </button>
+                </div>
+            </section>
+            <section>
+                <h2 class="section-title"><i class="fas fa-vial"></i> Your Active Labs</h2>
+                <div class="labs-grid">
+                    <div class="lab-card fade-in">
+                        <div class="lab-header">
+                            <div>
+                                <div class="lab-title">File System Navigation</div>
+                                <div class="lab-stats">
+                                    <span><i class="far fa-clock"></i> <span id="file-system-time">25m</span></span>
+                                    <span><i class="fas fa-bolt"></i> <span id="file-system-progress">65%</span> Complete</span>
+                                </div>
+                            </div>
+                            <div class="lab-difficulty difficulty-beginner">Beginner</div>
+                        </div>
+                        <div class="lab-description">
+                            Learn to navigate the Linux file system using commands like ls, cd, pwd, and understand the directory structure.
+                        </div>
+                        <div class="lab-footer">
+                            <div class="lab-stats">
+                                <span><i class="fas fa-star"></i> +50 XP</span>
+                            </div>
+                            <div class="lab-actions">
+                                <button class="btn btn-primary btn-small" onclick="startLab('linux-fundamentals-1')">
+                                    <i class="fas fa-play"></i> Resume
+                                </button>
+                                <button class="btn btn-secondary btn-small" onclick="showLabInfo('file-system-navigation')">
+                                    <i class="fas fa-info"></i> Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lab-card fade-in">
+                        <div class="lab-header">
+                            <div>
+                                <div class="lab-title">Process Management</div>
+                                <div class="lab-stats">
+                                    <span><i class="far fa-clock"></i> <span id="process-management-time">15m</span></span>
+                                    <span><i class="fas fa-bolt"></i> <span id="process-management-progress">30%</span> Complete</span>
+                                </div>
+                            </div>
+                            <div class="lab-difficulty difficulty-intermediate">Intermediate</div>
+                        </div>
+                        <div class="lab-description">
+                            Master process control with ps, top, kill, jobs and learn to manage system resources effectively.
+                        </div>
+                        <div class="lab-footer">
+                            <div class="lab-stats">
+                                <span><i class="fas fa-star"></i> +75 XP</span>
+                            </div>
+                            <div class="lab-actions">
+                                <button class="btn btn-primary btn-small" onclick="startLab('process-management-1')">
+                                    <i class="fas fa-play"></i> Resume
+                                </button>
+                                <button class="btn btn-secondary btn-small" onclick="showLabInfo('process-management')">
+                                    <i class="fas fa-info"></i> Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <h2 class="section-title"><i class="fas fa-fire"></i> Recommended For You</h2>
+                <div class="labs-grid">
+                    <div class="lab-card fade-in">
+                        <div class="lab-header">
+                            <div>
+                                <div class="lab-title">File Permissions & Ownership</div>
+                                <div class="lab-stats">
+                                    <span><i class="far fa-clock"></i> <span id="file-permissions-time">45m</span></span>
+                                    <span><i class="fas fa-lock"></i> Security</span>
+                                </div>
+                            </div>
+                            <div class="lab-difficulty difficulty-beginner">Beginner</div>
+                        </div>
+                        <div class="lab-description">
+                            Understand Linux file permissions, ownership, and how to use chmod, chown, and chgrp commands.
+                        </div>
+                        <div class="lab-footer">
+                            <div class="lab-stats">
+                                <span><i class="fas fa-star"></i> +60 XP</span>
+                            </div>
+                            <div class="lab-actions">
+                                <button class="btn btn-primary btn-small" onclick="startLab('file-permissions-1')">
+                                    <i class="fas fa-play"></i> Start
+                                </button>
+                                <button class="btn btn-secondary btn-small" onclick="showLabInfo('file-permissions')">
+                                    <i class="fas fa-info"></i> Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lab-card fade-in">
+                        <div class="lab-header">
+                            <div>
+                                <div class="lab-title">Text Processing with grep & sed</div>
+                                <div class="lab-stats">
+                                    <span><i class="far fa-clock"></i> <span id="text-processing-time">60m</span></span>
+                                    <span><i class="fas fa-code"></i> Text Tools</span>
+                                </div>
+                            </div>
+                            <div class="lab-difficulty difficulty-intermediate">Intermediate</div>
+                        </div>
+                        <div class="lab-description">
+                            Master text processing with grep, sed, awk, and other powerful command-line text manipulation tools.
+                        </div>
+                        <div class="lab-footer">
+                            <div class="lab-stats">
+                                <span><i class="fas fa-star"></i> +100 XP</span>
+                            </div>
+                            <div class="lab-actions">
+                                <button class="btn btn-primary btn-small" onclick="startLab('text-processing-1')">
+                                    <i class="fas fa-play"></i> Start
+                                </button>
+                                <button class="btn btn-secondary btn-small" onclick="showLabInfo('text-processing')">
+                                    <i class="fas fa-info"></i> Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <aside class="right-sidebar">
+            <div class="leaderboard-card">
+                <h3 class="sidebar-title"><i class="fas fa-trophy"></i> Most Infamous Hackers</h3>
+                <div class="leaderboard-item">
+                    <div class="rank rank-1">1</div>
+                    <div class="player-info">
+                        <div class="player-name">Kevin Mitnick</div>
+                        <div class="player-xp">Known for social engineering and phone phreaking</div>
+                    </div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="rank rank-2">2</div>
+                    <div class="player-info">
+                        <div class="player-name">Gary McKinnon</div>
+                        <div class="player-xp">Hacked NASA and US military systems</div>
+                    </div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="rank rank-3">3</div>
+                    <div class="player-info">
+                        <div class="player-name">Jonathan James</div>
+                        <div class="player-xp">First juvenile convicted for hacking</div>
+                    </div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="rank rank-other">4</div>
+                    <div class="player-info">
+                        <div class="player-name">Albert Gonzalez</div>
+                        <div class="player-xp">Stole millions of credit card numbers</div>
+                    </div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="rank rank-other">5</div>
+                    <div class="player-info">
+                        <div class="player-name">Kevin Poulsen</div>
+                        <div class="player-xp">Hacked radio stations for prizes</div>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-card">
+                <h3 class="sidebar-title"><i class="fas fa-chart-line"></i> Your Progress</h3>
+                <div class="progress-stats">
+                    <div class="progress-stat">
+                        <div class="progress-value" id="labs-completed">8</div>
+                        <div class="progress-label">Labs Completed</div>
+                    </div>
+                    <div class="progress-stat">
+                        <div class="progress-value" id="commands-mastered">23</div>
+                        <div class="progress-label">Commands Mastered</div>
+                    </div>
+                    <div class="progress-stat">
+                        <div class="progress-value" id="day-streak">5</div>
+                        <div class="progress-label">Day Streak</div>
+                    </div>
+                    <div class="progress-stat">
+                        <div class="progress-value" id="time-learning">12h</div>
+                        <div class="progress-label">Time Learning</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+    <div class="terminal-modal" id="terminalModal">
+        <div class="terminal-container">
+            <div class="terminal-content" id="terminalOutput"></div>
+        </div>
+    </div>
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('profileModal')">&times;</span>
+            <h2>User Profile</h2>
+            <p><strong>Rank:</strong> <span id="profile-rank">Novice</span></p>
+            <p><strong>XP:</strong> <span id="profile-xp">450</span></p>
+            <p><strong>Streak:</strong> <span id="profile-streak">5</span></p>
+            <p><strong>Labs Completed:</strong> <span id="profile-labs">8</span></p>
+            <p><strong>Commands Mastered:</strong> <span id="profile-commands">23</span></p>
+            <p><strong>Time Learning:</strong> <span id="profile-time">12h</span></p>
+        </div>
+    </div>
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('infoModal')">&times;</span>
+            <h2 id="info-title"></h2>
+            <p id="info-description"></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
